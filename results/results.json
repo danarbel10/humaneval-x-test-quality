@@ -1,0 +1,5188 @@
+[
+  {
+    "task_id": "Java/163",
+    "function": "generateIntegers",
+    "probe_inputs": 900,
+    "inputs": {
+      "categories": [
+        {
+          "kind": "normal",
+          "category": "a < b",
+          "tests": 2,
+          "example": "2, 10"
+        },
+        {
+          "kind": "normal",
+          "category": "a > b (reversed)",
+          "tests": 2,
+          "example": "10, 2"
+        },
+        {
+          "kind": "boundary",
+          "category": "a = b",
+          "tests": 0,
+          "example": ""
+        },
+        {
+          "kind": "boundary",
+          "category": "range ends below 8",
+          "tests": 0,
+          "example": ""
+        },
+        {
+          "kind": "boundary",
+          "category": "even start 4, 6 or 8",
+          "tests": 0,
+          "example": ""
+        },
+        {
+          "kind": "boundary",
+          "category": "odd start 3, 5 or 7",
+          "tests": 0,
+          "example": ""
+        },
+        {
+          "kind": "empty",
+          "category": "no even digit in the range",
+          "tests": 1,
+          "example": "17, 89"
+        },
+        {
+          "kind": "large",
+          "category": "a value above 100",
+          "tests": 1,
+          "example": "132, 2"
+        }
+      ],
+      "categories_covered": 4,
+      "categories_total": 8,
+      "test_calls": 4,
+      "different_outputs": 2,
+      "throw_statements": 1
+    },
+    "faulty_programs": [
+      {
+        "program": "IgnoresUpperBound",
+        "passes_original_tests": true,
+        "passes_improved_tests": false,
+        "wrong_probe_inputs": 324,
+        "probe_inputs": 900,
+        "example_input": "[1,1]",
+        "correct_output": "[]",
+        "program_output": "[2,4,6,8]"
+      }
+    ],
+    "reference_vs_oracle": {
+      "differences": 153,
+      "input": "[3,3]",
+      "expected": "[]",
+      "actual": "[3]"
+    },
+    "original": {
+      "branch_covered": 2,
+      "branch_total": 2,
+      "line_covered": 7,
+      "line_total": 7,
+      "line_pct": 100.0,
+      "branch_pct": 100.0,
+      "mutants_total": 6,
+      "mutants_killed": 5,
+      "mutation_score": 83.3,
+      "mutants": [
+        {
+          "line": 15,
+          "source": "int lower = Math.max(2, Math.min(a, b));",
+          "operator": "InlineConstant",
+          "change": "Substituted 2 with 3",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 16,
+          "source": "int upper = Math.min(8, Math.max(a, b));",
+          "operator": "InlineConstant",
+          "change": "Substituted 8 with 9",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[3,9]",
+          "reference_output": "[3,5,7]",
+          "mutant_output": "[3,5,7,9]"
+        },
+        {
+          "line": 19,
+          "source": "for (int i = lower; i <= upper; i += 2) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 19,
+          "source": "for (int i = lower; i <= upper; i += 2) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 19,
+          "source": "for (int i = lower; i <= upper; i += 2) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "TIMED_OUT",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 22,
+          "source": "return result;",
+          "operator": "EmptyObjectReturnVals",
+          "change": "replaced return value with Collections.emptyList for Solution::generateIntegers",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        }
+      ],
+      "real_bugs_missed": 1,
+      "probably_equivalent": 0,
+      "adjusted_score": 83.3
+    },
+    "improved": {
+      "branch_covered": 2,
+      "branch_total": 2,
+      "line_covered": 7,
+      "line_total": 7,
+      "line_pct": 100.0,
+      "branch_pct": 100.0,
+      "mutants_total": 6,
+      "mutants_killed": 6,
+      "mutation_score": 100.0,
+      "mutants": [
+        {
+          "line": 15,
+          "source": "int lower = Math.max(2, Math.min(a, b));",
+          "operator": "InlineConstant",
+          "change": "Substituted 2 with 3",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 16,
+          "source": "int upper = Math.min(8, Math.max(a, b));",
+          "operator": "InlineConstant",
+          "change": "Substituted 8 with 9",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 19,
+          "source": "for (int i = lower; i <= upper; i += 2) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 19,
+          "source": "for (int i = lower; i <= upper; i += 2) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 19,
+          "source": "for (int i = lower; i <= upper; i += 2) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "TIMED_OUT",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 22,
+          "source": "return result;",
+          "operator": "EmptyObjectReturnVals",
+          "change": "replaced return value with Collections.emptyList for Solution::generateIntegers",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        }
+      ],
+      "real_bugs_missed": 0,
+      "probably_equivalent": 0,
+      "adjusted_score": 100.0
+    }
+  },
+  {
+    "task_id": "Java/126",
+    "function": "isSorted",
+    "probe_inputs": 1729,
+    "inputs": {
+      "categories": [
+        {
+          "kind": "empty",
+          "category": "empty list",
+          "tests": 1,
+          "example": "[]"
+        },
+        {
+          "kind": "boundary",
+          "category": "one element",
+          "tests": 2,
+          "example": "[5]"
+        },
+        {
+          "kind": "normal",
+          "category": "sorted, no duplicates",
+          "tests": 4,
+          "example": "[1, 2, 3, 4, 5]"
+        },
+        {
+          "kind": "normal",
+          "category": "not sorted",
+          "tests": 3,
+          "example": "[1, 3, 2, 4, 5]"
+        },
+        {
+          "kind": "boundary",
+          "category": "number appears twice",
+          "tests": 1,
+          "example": "[1, 2, 2, 3, 3, 4]"
+        },
+        {
+          "kind": "boundary",
+          "category": "triple in the middle",
+          "tests": 2,
+          "example": "[1, 2, 2, 2, 3, 4]"
+        },
+        {
+          "kind": "boundary",
+          "category": "triple at the start",
+          "tests": 0,
+          "example": ""
+        },
+        {
+          "kind": "boundary",
+          "category": "triple at the end",
+          "tests": 0,
+          "example": ""
+        },
+        {
+          "kind": "large",
+          "category": "a value above 127",
+          "tests": 0,
+          "example": ""
+        }
+      ],
+      "categories_covered": 6,
+      "categories_total": 9,
+      "test_calls": 13,
+      "different_outputs": 2,
+      "throw_statements": 1
+    },
+    "faulty_programs": [
+      {
+        "program": "MissesTripleAtEnd",
+        "passes_original_tests": true,
+        "passes_improved_tests": false,
+        "wrong_probe_inputs": 30,
+        "probe_inputs": 1729,
+        "example_input": "[[0,0,0]]",
+        "correct_output": "false",
+        "program_output": "true"
+      }
+    ],
+    "reference_vs_oracle": {
+      "differences": 30,
+      "input": "[[128,128,128]]",
+      "expected": "false",
+      "actual": "true"
+    },
+    "original": {
+      "branch_covered": 8,
+      "branch_total": 8,
+      "line_covered": 9,
+      "line_total": 9,
+      "line_pct": 100.0,
+      "branch_pct": 100.0,
+      "mutants_total": 23,
+      "mutants_killed": 18,
+      "mutation_score": 78.3,
+      "mutants": [
+        {
+          "line": 22,
+          "source": "Collections.sort(sorted_lst);",
+          "operator": "VoidMethodCall",
+          "change": "removed call to java/util/Collections::sort",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 23,
+          "source": "if (!lst.equals(sorted_lst)) {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 23,
+          "source": "if (!lst.equals(sorted_lst)) {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 24,
+          "source": "return false;",
+          "operator": "BooleanTrueReturnVals",
+          "change": "replaced boolean return with true for Solution::isSorted",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 24,
+          "source": "return false;",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 26,
+          "source": "for (int i = 0; i < lst.size() - 2; i++) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[[0,0]]",
+          "reference_output": "true",
+          "mutant_output": "throws IndexOutOfBoundsException"
+        },
+        {
+          "line": 26,
+          "source": "for (int i = 0; i < lst.size() - 2; i++) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[[0,0,0]]",
+          "reference_output": "false",
+          "mutant_output": "true"
+        },
+        {
+          "line": 26,
+          "source": "for (int i = 0; i < lst.size() - 2; i++) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 2 with 3",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[[0,0,0]]",
+          "reference_output": "false",
+          "mutant_output": "true"
+        },
+        {
+          "line": 26,
+          "source": "for (int i = 0; i < lst.size() - 2; i++) {",
+          "operator": "Math",
+          "change": "Replaced integer subtraction with addition",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 26,
+          "source": "for (int i = 0; i < lst.size() - 2; i++) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 26,
+          "source": "for (int i = 0; i < lst.size() - 2; i++) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 27,
+          "source": "if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 27,
+          "source": "if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 2 with 3",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 27,
+          "source": "if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {",
+          "operator": "Math",
+          "change": "Replaced integer addition with subtraction",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 27,
+          "source": "if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {",
+          "operator": "Math",
+          "change": "Replaced integer addition with subtraction",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 27,
+          "source": "if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 27,
+          "source": "if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 27,
+          "source": "if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 27,
+          "source": "if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 28,
+          "source": "return false;",
+          "operator": "BooleanTrueReturnVals",
+          "change": "replaced boolean return with true for Solution::isSorted",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 28,
+          "source": "return false;",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 31,
+          "source": "return true;",
+          "operator": "BooleanFalseReturnVals",
+          "change": "replaced boolean return with false for Solution::isSorted",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 31,
+          "source": "return true;",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        }
+      ],
+      "real_bugs_missed": 3,
+      "probably_equivalent": 2,
+      "adjusted_score": 85.7
+    },
+    "improved": {
+      "branch_covered": 8,
+      "branch_total": 8,
+      "line_covered": 9,
+      "line_total": 9,
+      "line_pct": 100.0,
+      "branch_pct": 100.0,
+      "mutants_total": 23,
+      "mutants_killed": 21,
+      "mutation_score": 91.3,
+      "mutants": [
+        {
+          "line": 22,
+          "source": "Collections.sort(sorted_lst);",
+          "operator": "VoidMethodCall",
+          "change": "removed call to java/util/Collections::sort",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 23,
+          "source": "if (!lst.equals(sorted_lst)) {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 23,
+          "source": "if (!lst.equals(sorted_lst)) {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 24,
+          "source": "return false;",
+          "operator": "BooleanTrueReturnVals",
+          "change": "replaced boolean return with true for Solution::isSorted",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 24,
+          "source": "return false;",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 26,
+          "source": "for (int i = 0; i < lst.size() - 2; i++) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 26,
+          "source": "for (int i = 0; i < lst.size() - 2; i++) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 26,
+          "source": "for (int i = 0; i < lst.size() - 2; i++) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 2 with 3",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 26,
+          "source": "for (int i = 0; i < lst.size() - 2; i++) {",
+          "operator": "Math",
+          "change": "Replaced integer subtraction with addition",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 26,
+          "source": "for (int i = 0; i < lst.size() - 2; i++) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 26,
+          "source": "for (int i = 0; i < lst.size() - 2; i++) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 27,
+          "source": "if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 27,
+          "source": "if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 2 with 3",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 27,
+          "source": "if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {",
+          "operator": "Math",
+          "change": "Replaced integer addition with subtraction",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 27,
+          "source": "if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {",
+          "operator": "Math",
+          "change": "Replaced integer addition with subtraction",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 27,
+          "source": "if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 27,
+          "source": "if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 27,
+          "source": "if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 27,
+          "source": "if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 28,
+          "source": "return false;",
+          "operator": "BooleanTrueReturnVals",
+          "change": "replaced boolean return with true for Solution::isSorted",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 28,
+          "source": "return false;",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 31,
+          "source": "return true;",
+          "operator": "BooleanFalseReturnVals",
+          "change": "replaced boolean return with false for Solution::isSorted",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 31,
+          "source": "return true;",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        }
+      ],
+      "real_bugs_missed": 0,
+      "probably_equivalent": 2,
+      "adjusted_score": 100.0
+    }
+  },
+  {
+    "task_id": "Java/127",
+    "function": "intersection",
+    "probe_inputs": 2145,
+    "inputs": {
+      "categories": [
+        {
+          "kind": "empty",
+          "category": "no overlap",
+          "tests": 1,
+          "example": "[1, 2], [3, 5]"
+        },
+        {
+          "kind": "boundary",
+          "category": "overlap of length 0",
+          "tests": 3,
+          "example": "[1, 2], [2, 3]"
+        },
+        {
+          "kind": "boundary",
+          "category": "overlap of length 1",
+          "tests": 2,
+          "example": "[-1, 1], [0, 4]"
+        },
+        {
+          "kind": "boundary",
+          "category": "overlap of length 2",
+          "tests": 2,
+          "example": "[-3, -1], [-5, 5]"
+        },
+        {
+          "kind": "normal",
+          "category": "odd prime length",
+          "tests": 0,
+          "example": ""
+        },
+        {
+          "kind": "normal",
+          "category": "even length above 2",
+          "tests": 0,
+          "example": ""
+        },
+        {
+          "kind": "normal",
+          "category": "odd non-prime length",
+          "tests": 0,
+          "example": ""
+        },
+        {
+          "kind": "normal",
+          "category": "negative borders",
+          "tests": 5,
+          "example": "[-1, 1], [0, 4]"
+        },
+        {
+          "kind": "large",
+          "category": "overlap longer than 20",
+          "tests": 0,
+          "example": ""
+        }
+      ],
+      "categories_covered": 5,
+      "categories_total": 9,
+      "test_calls": 8,
+      "different_outputs": 2,
+      "throw_statements": 1
+    },
+    "faulty_programs": [
+      {
+        "program": "OddMeansPrime",
+        "passes_original_tests": true,
+        "passes_improved_tests": false,
+        "wrong_probe_inputs": 26,
+        "probe_inputs": 2145,
+        "example_input": "[[0,9],[0,100]]",
+        "correct_output": "\"NO\"",
+        "program_output": "\"YES\""
+      },
+      {
+        "program": "OnlyTwoIsPrime",
+        "passes_original_tests": true,
+        "passes_improved_tests": false,
+        "wrong_probe_inputs": 228,
+        "probe_inputs": 2145,
+        "example_input": "[[0,3],[0,3]]",
+        "correct_output": "\"YES\"",
+        "program_output": "\"NO\""
+      }
+    ],
+    "reference_vs_oracle": {
+      "differences": 0,
+      "input": "",
+      "expected": "",
+      "actual": ""
+    },
+    "original": {
+      "branch_covered": 5,
+      "branch_total": 10,
+      "line_covered": 10,
+      "line_total": 14,
+      "line_pct": 71.4,
+      "branch_pct": 50.0,
+      "mutants_total": 26,
+      "mutants_killed": 14,
+      "mutation_score": 53.8,
+      "mutants": [
+        {
+          "line": 26,
+          "source": "int l = Math.max(interval1.get(0), interval2.get(0));",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 26,
+          "source": "int l = Math.max(interval1.get(0), interval2.get(0));",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 27,
+          "source": "int r = Math.min(interval1.get(1), interval2.get(1));",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 27,
+          "source": "int r = Math.min(interval1.get(1), interval2.get(1));",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 28,
+          "source": "int length = r - l;",
+          "operator": "Math",
+          "change": "Replaced integer subtraction with addition",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 29,
+          "source": "if (length <= 0) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 29,
+          "source": "if (length <= 0) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 29,
+          "source": "if (length <= 0) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 30,
+          "source": "return \"NO\";",
+          "operator": "EmptyObjectReturnVals",
+          "change": "replaced return value with \"\" for Solution::intersection",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 32,
+          "source": "if (length == 1) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 32,
+          "source": "if (length == 1) {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 32,
+          "source": "if (length == 1) {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 33,
+          "source": "return \"NO\";",
+          "operator": "EmptyObjectReturnVals",
+          "change": "replaced return value with \"\" for Solution::intersection",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 35,
+          "source": "if (length == 2) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 2 with 3",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 35,
+          "source": "if (length == 2) {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 35,
+          "source": "if (length == 2) {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[[0,4],[0,4]]",
+          "reference_output": "\"NO\"",
+          "mutant_output": "\"YES\""
+        },
+        {
+          "line": 36,
+          "source": "return \"YES\";",
+          "operator": "EmptyObjectReturnVals",
+          "change": "replaced return value with \"\" for Solution::intersection",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 38,
+          "source": "for (int i = 2; i < length; i++) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "NO_COVERAGE",
+          "verdict": "real bug missed",
+          "witness_input": "[[0,3],[0,3]]",
+          "reference_output": "\"YES\"",
+          "mutant_output": "\"NO\""
+        },
+        {
+          "line": 38,
+          "source": "for (int i = 2; i < length; i++) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 2 with 3",
+          "status": "NO_COVERAGE",
+          "verdict": "real bug missed",
+          "witness_input": "[[0,4],[0,4]]",
+          "reference_output": "\"NO\"",
+          "mutant_output": "\"YES\""
+        },
+        {
+          "line": 38,
+          "source": "for (int i = 2; i < length; i++) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "NO_COVERAGE",
+          "verdict": "real bug missed",
+          "witness_input": "[[0,4],[0,4]]",
+          "reference_output": "\"NO\"",
+          "mutant_output": "\"YES\""
+        },
+        {
+          "line": 38,
+          "source": "for (int i = 2; i < length; i++) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "NO_COVERAGE",
+          "verdict": "real bug missed",
+          "witness_input": "[[0,3],[0,3]]",
+          "reference_output": "\"YES\"",
+          "mutant_output": "\"NO\""
+        },
+        {
+          "line": 39,
+          "source": "if (length % i == 0) {",
+          "operator": "Math",
+          "change": "Replaced integer modulus with multiplication",
+          "status": "NO_COVERAGE",
+          "verdict": "real bug missed",
+          "witness_input": "[[0,4],[0,4]]",
+          "reference_output": "\"NO\"",
+          "mutant_output": "\"YES\""
+        },
+        {
+          "line": 39,
+          "source": "if (length % i == 0) {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "NO_COVERAGE",
+          "verdict": "real bug missed",
+          "witness_input": "[[0,4],[0,4]]",
+          "reference_output": "\"NO\"",
+          "mutant_output": "\"YES\""
+        },
+        {
+          "line": 39,
+          "source": "if (length % i == 0) {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "NO_COVERAGE",
+          "verdict": "real bug missed",
+          "witness_input": "[[0,3],[0,3]]",
+          "reference_output": "\"YES\"",
+          "mutant_output": "\"NO\""
+        },
+        {
+          "line": 40,
+          "source": "return \"NO\";",
+          "operator": "EmptyObjectReturnVals",
+          "change": "replaced return value with \"\" for Solution::intersection",
+          "status": "NO_COVERAGE",
+          "verdict": "real bug missed",
+          "witness_input": "[[0,4],[0,4]]",
+          "reference_output": "\"NO\"",
+          "mutant_output": "\"\""
+        },
+        {
+          "line": 43,
+          "source": "return \"YES\";",
+          "operator": "EmptyObjectReturnVals",
+          "change": "replaced return value with \"\" for Solution::intersection",
+          "status": "NO_COVERAGE",
+          "verdict": "real bug missed",
+          "witness_input": "[[0,3],[0,3]]",
+          "reference_output": "\"YES\"",
+          "mutant_output": "\"\""
+        }
+      ],
+      "real_bugs_missed": 10,
+      "probably_equivalent": 2,
+      "adjusted_score": 58.3
+    },
+    "improved": {
+      "branch_covered": 10,
+      "branch_total": 10,
+      "line_covered": 14,
+      "line_total": 14,
+      "line_pct": 100.0,
+      "branch_pct": 100.0,
+      "mutants_total": 26,
+      "mutants_killed": 24,
+      "mutation_score": 92.3,
+      "mutants": [
+        {
+          "line": 26,
+          "source": "int l = Math.max(interval1.get(0), interval2.get(0));",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 26,
+          "source": "int l = Math.max(interval1.get(0), interval2.get(0));",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 27,
+          "source": "int r = Math.min(interval1.get(1), interval2.get(1));",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 27,
+          "source": "int r = Math.min(interval1.get(1), interval2.get(1));",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 28,
+          "source": "int length = r - l;",
+          "operator": "Math",
+          "change": "Replaced integer subtraction with addition",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 29,
+          "source": "if (length <= 0) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 29,
+          "source": "if (length <= 0) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 29,
+          "source": "if (length <= 0) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 30,
+          "source": "return \"NO\";",
+          "operator": "EmptyObjectReturnVals",
+          "change": "replaced return value with \"\" for Solution::intersection",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 32,
+          "source": "if (length == 1) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 32,
+          "source": "if (length == 1) {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 32,
+          "source": "if (length == 1) {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 33,
+          "source": "return \"NO\";",
+          "operator": "EmptyObjectReturnVals",
+          "change": "replaced return value with \"\" for Solution::intersection",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 35,
+          "source": "if (length == 2) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 2 with 3",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 35,
+          "source": "if (length == 2) {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 35,
+          "source": "if (length == 2) {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 36,
+          "source": "return \"YES\";",
+          "operator": "EmptyObjectReturnVals",
+          "change": "replaced return value with \"\" for Solution::intersection",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 38,
+          "source": "for (int i = 2; i < length; i++) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 38,
+          "source": "for (int i = 2; i < length; i++) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 2 with 3",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 38,
+          "source": "for (int i = 2; i < length; i++) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 38,
+          "source": "for (int i = 2; i < length; i++) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 39,
+          "source": "if (length % i == 0) {",
+          "operator": "Math",
+          "change": "Replaced integer modulus with multiplication",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 39,
+          "source": "if (length % i == 0) {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 39,
+          "source": "if (length % i == 0) {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 40,
+          "source": "return \"NO\";",
+          "operator": "EmptyObjectReturnVals",
+          "change": "replaced return value with \"\" for Solution::intersection",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 43,
+          "source": "return \"YES\";",
+          "operator": "EmptyObjectReturnVals",
+          "change": "replaced return value with \"\" for Solution::intersection",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        }
+      ],
+      "real_bugs_missed": 0,
+      "probably_equivalent": 2,
+      "adjusted_score": 100.0
+    }
+  },
+  {
+    "task_id": "Java/99",
+    "function": "countUpper",
+    "probe_inputs": 2046,
+    "inputs": {
+      "categories": [
+        {
+          "kind": "normal",
+          "category": "whole number",
+          "tests": 2,
+          "example": "\"10\""
+        },
+        {
+          "kind": "normal",
+          "category": "fraction below .5",
+          "tests": 1,
+          "example": "\"15.3\""
+        },
+        {
+          "kind": "normal",
+          "category": "fraction above .5",
+          "tests": 0,
+          "example": ""
+        },
+        {
+          "kind": "boundary",
+          "category": "positive tie (.5)",
+          "tests": 1,
+          "example": "\"14.5\""
+        },
+        {
+          "kind": "boundary",
+          "category": "negative tie (.5)",
+          "tests": 1,
+          "example": "\"-15.5\""
+        },
+        {
+          "kind": "normal",
+          "category": "negative, not a tie",
+          "tests": 0,
+          "example": ""
+        },
+        {
+          "kind": "boundary",
+          "category": "zero",
+          "tests": 1,
+          "example": "\"0\""
+        },
+        {
+          "kind": "boundary",
+          "category": "between -1 and 1, not 0",
+          "tests": 0,
+          "example": ""
+        },
+        {
+          "kind": "boundary",
+          "category": "decimal with trailing 0",
+          "tests": 0,
+          "example": ""
+        },
+        {
+          "kind": "large",
+          "category": "value above 1000",
+          "tests": 0,
+          "example": ""
+        }
+      ],
+      "categories_covered": 5,
+      "categories_total": 10,
+      "test_calls": 5,
+      "different_outputs": 4,
+      "throw_statements": 1
+    },
+    "faulty_programs": [
+      {
+        "program": "CutsTheFraction",
+        "passes_original_tests": true,
+        "passes_improved_tests": false,
+        "wrong_probe_inputs": 880,
+        "probe_inputs": 2046,
+        "example_input": "[\"0.6\"]",
+        "correct_output": "1",
+        "program_output": "0"
+      }
+    ],
+    "reference_vs_oracle": {
+      "differences": 0,
+      "input": "",
+      "expected": "",
+      "actual": ""
+    },
+    "original": {
+      "branch_covered": 8,
+      "branch_total": 10,
+      "line_covered": 12,
+      "line_total": 13,
+      "line_pct": 92.3,
+      "branch_pct": 80.0,
+      "mutants_total": 24,
+      "mutants_killed": 12,
+      "mutation_score": 50.0,
+      "mutants": [
+        {
+          "line": 23,
+          "source": "if (value.contains(\".\")) {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"-9.50\"]",
+          "reference_output": "-10",
+          "mutant_output": "-9"
+        },
+        {
+          "line": 23,
+          "source": "if (value.contains(\".\")) {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 24,
+          "source": "while (value.charAt(value.length() - 1) == '0') {",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 24,
+          "source": "while (value.charAt(value.length() - 1) == '0') {",
+          "operator": "InlineConstant",
+          "change": "Substituted 48 with 49",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"-9.50\"]",
+          "reference_output": "-10",
+          "mutant_output": "-9"
+        },
+        {
+          "line": 24,
+          "source": "while (value.charAt(value.length() - 1) == '0') {",
+          "operator": "Math",
+          "change": "Replaced integer subtraction with addition",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 24,
+          "source": "while (value.charAt(value.length() - 1) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"-9.50\"]",
+          "reference_output": "-10",
+          "mutant_output": "-9"
+        },
+        {
+          "line": 24,
+          "source": "while (value.charAt(value.length() - 1) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 25,
+          "source": "value = value.substring(0, value.length() - 1);",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "NO_COVERAGE",
+          "verdict": "real bug missed",
+          "witness_input": "[\"0.0\"]",
+          "reference_output": "0",
+          "mutant_output": "throws NumberFormatException"
+        },
+        {
+          "line": 25,
+          "source": "value = value.substring(0, value.length() - 1);",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "NO_COVERAGE",
+          "verdict": "real bug missed",
+          "witness_input": "[\"-20.00\"]",
+          "reference_output": "-20",
+          "mutant_output": "never stops"
+        },
+        {
+          "line": 25,
+          "source": "value = value.substring(0, value.length() - 1);",
+          "operator": "Math",
+          "change": "Replaced integer subtraction with addition",
+          "status": "NO_COVERAGE",
+          "verdict": "real bug missed",
+          "witness_input": "[\"0.0\"]",
+          "reference_output": "0",
+          "mutant_output": "throws StringIndexOutOfBoundsException"
+        },
+        {
+          "line": 29,
+          "source": "int res = 0;",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 30,
+          "source": "if (value.substring(Math.max(value.length() - 2, 0)).equals(\".5\")) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 30,
+          "source": "if (value.substring(Math.max(value.length() - 2, 0)).equals(\".5\")) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 2 with 3",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 30,
+          "source": "if (value.substring(Math.max(value.length() - 2, 0)).equals(\".5\")) {",
+          "operator": "Math",
+          "change": "Replaced integer subtraction with addition",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 30,
+          "source": "if (value.substring(Math.max(value.length() - 2, 0)).equals(\".5\")) {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 30,
+          "source": "if (value.substring(Math.max(value.length() - 2, 0)).equals(\".5\")) {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 31,
+          "source": "if (num > 0) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 31,
+          "source": "if (num > 0) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 0.0 with 1.0",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"0.5\"]",
+          "reference_output": "1",
+          "mutant_output": "0"
+        },
+        {
+          "line": 31,
+          "source": "if (num > 0) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 31,
+          "source": "if (num > 0) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 36,
+          "source": "} else if(value.length() > 0) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 36,
+          "source": "} else if(value.length() > 0) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 36,
+          "source": "} else if(value.length() > 0) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 39,
+          "source": "return res;",
+          "operator": "PrimitiveReturns",
+          "change": "replaced int return with 0 for Solution::countUpper",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        }
+      ],
+      "real_bugs_missed": 7,
+      "probably_equivalent": 5,
+      "adjusted_score": 63.2
+    },
+    "improved": {
+      "branch_covered": 9,
+      "branch_total": 10,
+      "line_covered": 13,
+      "line_total": 13,
+      "line_pct": 100.0,
+      "branch_pct": 90.0,
+      "mutants_total": 24,
+      "mutants_killed": 19,
+      "mutation_score": 79.2,
+      "mutants": [
+        {
+          "line": 23,
+          "source": "if (value.contains(\".\")) {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 23,
+          "source": "if (value.contains(\".\")) {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 24,
+          "source": "while (value.charAt(value.length() - 1) == '0') {",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 24,
+          "source": "while (value.charAt(value.length() - 1) == '0') {",
+          "operator": "InlineConstant",
+          "change": "Substituted 48 with 49",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 24,
+          "source": "while (value.charAt(value.length() - 1) == '0') {",
+          "operator": "Math",
+          "change": "Replaced integer subtraction with addition",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 24,
+          "source": "while (value.charAt(value.length() - 1) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 24,
+          "source": "while (value.charAt(value.length() - 1) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 25,
+          "source": "value = value.substring(0, value.length() - 1);",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 25,
+          "source": "value = value.substring(0, value.length() - 1);",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "TIMED_OUT",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 25,
+          "source": "value = value.substring(0, value.length() - 1);",
+          "operator": "Math",
+          "change": "Replaced integer subtraction with addition",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 29,
+          "source": "int res = 0;",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 30,
+          "source": "if (value.substring(Math.max(value.length() - 2, 0)).equals(\".5\")) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 30,
+          "source": "if (value.substring(Math.max(value.length() - 2, 0)).equals(\".5\")) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 2 with 3",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 30,
+          "source": "if (value.substring(Math.max(value.length() - 2, 0)).equals(\".5\")) {",
+          "operator": "Math",
+          "change": "Replaced integer subtraction with addition",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 30,
+          "source": "if (value.substring(Math.max(value.length() - 2, 0)).equals(\".5\")) {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 30,
+          "source": "if (value.substring(Math.max(value.length() - 2, 0)).equals(\".5\")) {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 31,
+          "source": "if (num > 0) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 31,
+          "source": "if (num > 0) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 0.0 with 1.0",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 31,
+          "source": "if (num > 0) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 31,
+          "source": "if (num > 0) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 36,
+          "source": "} else if(value.length() > 0) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 36,
+          "source": "} else if(value.length() > 0) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 36,
+          "source": "} else if(value.length() > 0) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 39,
+          "source": "return res;",
+          "operator": "PrimitiveReturns",
+          "change": "replaced int return with 0 for Solution::countUpper",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        }
+      ],
+      "real_bugs_missed": 0,
+      "probably_equivalent": 5,
+      "adjusted_score": 100.0
+    }
+  },
+  {
+    "task_id": "Java/124",
+    "function": "validDate",
+    "probe_inputs": 506,
+    "inputs": {
+      "categories": [
+        {
+          "kind": "normal",
+          "category": "valid date",
+          "tests": 5,
+          "example": "\"03-11-2000\""
+        },
+        {
+          "kind": "empty",
+          "category": "empty string",
+          "tests": 1,
+          "example": "\"\""
+        },
+        {
+          "kind": "invalid",
+          "category": "month above 12",
+          "tests": 2,
+          "example": "\"15-01-2012\""
+        },
+        {
+          "kind": "boundary",
+          "category": "month 00",
+          "tests": 0,
+          "example": ""
+        },
+        {
+          "kind": "boundary",
+          "category": "day 00",
+          "tests": 0,
+          "example": ""
+        },
+        {
+          "kind": "boundary",
+          "category": "last valid day of a month",
+          "tests": 1,
+          "example": "\"21-31-2000\""
+        },
+        {
+          "kind": "boundary",
+          "category": "day 32 in a 31-day month",
+          "tests": 1,
+          "example": "\"03-32-2011\""
+        },
+        {
+          "kind": "boundary",
+          "category": "day 31 in a 30-day month",
+          "tests": 1,
+          "example": "\"04-31-3000\""
+        },
+        {
+          "kind": "boundary",
+          "category": "February 30 or 31",
+          "tests": 0,
+          "example": ""
+        },
+        {
+          "kind": "invalid",
+          "category": "missing parts",
+          "tests": 4,
+          "example": "\"04122003\""
+        },
+        {
+          "kind": "invalid",
+          "category": "yyyy-mm-dd order",
+          "tests": 1,
+          "example": "\"2003-04-12\""
+        },
+        {
+          "kind": "invalid",
+          "category": "slashes (prompt example)",
+          "tests": 0,
+          "example": ""
+        },
+        {
+          "kind": "invalid",
+          "category": "one-digit month or day",
+          "tests": 1,
+          "example": "\"04-0-2040\""
+        },
+        {
+          "kind": "invalid",
+          "category": "letters",
+          "tests": 0,
+          "example": ""
+        }
+      ],
+      "categories_covered": 9,
+      "categories_total": 14,
+      "test_calls": 16,
+      "different_outputs": 2,
+      "throw_statements": 1
+    },
+    "faulty_programs": [
+      {
+        "program": "AcceptsSlashes",
+        "passes_original_tests": true,
+        "passes_improved_tests": false,
+        "wrong_probe_inputs": 2,
+        "probe_inputs": 506,
+        "example_input": "[\"06/04/2020\"]",
+        "correct_output": "false",
+        "program_output": "true"
+      },
+      {
+        "program": "ForgetsFebruary",
+        "passes_original_tests": true,
+        "passes_improved_tests": false,
+        "wrong_probe_inputs": 2,
+        "probe_inputs": 506,
+        "example_input": "[\"02-30-2000\"]",
+        "correct_output": "false",
+        "program_output": "true"
+      }
+    ],
+    "reference_vs_oracle": {
+      "differences": 11,
+      "input": "[\"3-1-2000\"]",
+      "expected": "false",
+      "actual": "true"
+    },
+    "original": {
+      "branch_covered": 24,
+      "branch_total": 34,
+      "line_covered": 22,
+      "line_total": 24,
+      "line_pct": 91.7,
+      "branch_pct": 70.6,
+      "mutants_total": 99,
+      "mutants_killed": 43,
+      "mutation_score": 43.4,
+      "mutants": [
+        {
+          "line": 25,
+          "source": "String m = dates[0];",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 26,
+          "source": "while (!m.isEmpty() && m.charAt(0) == '0') {",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 26,
+          "source": "while (!m.isEmpty() && m.charAt(0) == '0') {",
+          "operator": "InlineConstant",
+          "change": "Substituted 48 with 49",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 26,
+          "source": "while (!m.isEmpty() && m.charAt(0) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 26,
+          "source": "while (!m.isEmpty() && m.charAt(0) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 26,
+          "source": "while (!m.isEmpty() && m.charAt(0) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 26,
+          "source": "while (!m.isEmpty() && m.charAt(0) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 27,
+          "source": "m = m.substring(1);",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "TIMED_OUT",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 29,
+          "source": "String d = dates[1];",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 30,
+          "source": "while (!d.isEmpty() && d.charAt(0) == '0') {",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"3-1-2000\"]",
+          "reference_output": "true",
+          "mutant_output": "false"
+        },
+        {
+          "line": 30,
+          "source": "while (!d.isEmpty() && d.charAt(0) == '0') {",
+          "operator": "InlineConstant",
+          "change": "Substituted 48 with 49",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 30,
+          "source": "while (!d.isEmpty() && d.charAt(0) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 30,
+          "source": "while (!d.isEmpty() && d.charAt(0) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 30,
+          "source": "while (!d.isEmpty() && d.charAt(0) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 30,
+          "source": "while (!d.isEmpty() && d.charAt(0) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 31,
+          "source": "d = d.substring(1);",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "TIMED_OUT",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 33,
+          "source": "String y = dates[2];",
+          "operator": "InlineConstant",
+          "change": "Substituted 2 with 3",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 34,
+          "source": "while (!y.isEmpty() && y.charAt(0) == '0') {",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 34,
+          "source": "while (!y.isEmpty() && y.charAt(0) == '0') {",
+          "operator": "InlineConstant",
+          "change": "Substituted 48 with 49",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"03-11-1111\"]",
+          "reference_output": "true",
+          "mutant_output": "false"
+        },
+        {
+          "line": 34,
+          "source": "while (!y.isEmpty() && y.charAt(0) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 34,
+          "source": "while (!y.isEmpty() && y.charAt(0) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 34,
+          "source": "while (!y.isEmpty() && y.charAt(0) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 34,
+          "source": "while (!y.isEmpty() && y.charAt(0) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 35,
+          "source": "y = y.substring(1);",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "NO_COVERAGE",
+          "verdict": "real bug missed",
+          "witness_input": "[\"03-11-02000\"]",
+          "reference_output": "true",
+          "mutant_output": "never stops"
+        },
+        {
+          "line": 38,
+          "source": "if (month < 1 || month > 12) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 38,
+          "source": "if (month < 1 || month > 12) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"12-01-2000\"]",
+          "reference_output": "true",
+          "mutant_output": "false"
+        },
+        {
+          "line": 38,
+          "source": "if (month < 1 || month > 12) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 38,
+          "source": "if (month < 1 || month > 12) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 12 with 13",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"13-01-2000\"]",
+          "reference_output": "false",
+          "mutant_output": "true"
+        },
+        {
+          "line": 38,
+          "source": "if (month < 1 || month > 12) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 38,
+          "source": "if (month < 1 || month > 12) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 38,
+          "source": "if (month < 1 || month > 12) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 38,
+          "source": "if (month < 1 || month > 12) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 39,
+          "source": "return false;",
+          "operator": "BooleanTrueReturnVals",
+          "change": "replaced boolean return with true for Solution::validDate",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 39,
+          "source": "return false;",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"01-31-2000\"]",
+          "reference_output": "true",
+          "mutant_output": "false"
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"01-32-2000\"]",
+          "reference_output": "false",
+          "mutant_output": "true"
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"01-32-2000\"]",
+          "reference_output": "false",
+          "mutant_output": "true"
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"01-32-2000\"]",
+          "reference_output": "false",
+          "mutant_output": "true"
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 10 with 11",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"10-32-2000\"]",
+          "reference_output": "false",
+          "mutant_output": "true"
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 12 with 13",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"12-32-2000\"]",
+          "reference_output": "false",
+          "mutant_output": "true"
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 2 with 3",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"05-32-2000\"]",
+          "reference_output": "false",
+          "mutant_output": "true"
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 3 with 4",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 3 with 4",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"07-32-2000\"]",
+          "reference_output": "false",
+          "mutant_output": "true"
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 31 with 32",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 4 with 5",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"08-32-2000\"]",
+          "reference_output": "false",
+          "mutant_output": "true"
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 5 with 6",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"05-32-2000\"]",
+          "reference_output": "false",
+          "mutant_output": "true"
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 5 with 6",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"10-32-2000\"]",
+          "reference_output": "false",
+          "mutant_output": "true"
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 6 with 7",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 7 with 8",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 7 with 8",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"07-32-2000\"]",
+          "reference_output": "false",
+          "mutant_output": "true"
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 8 with 9",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"08-32-2000\"]",
+          "reference_output": "false",
+          "mutant_output": "true"
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 42,
+          "source": "return false;",
+          "operator": "BooleanTrueReturnVals",
+          "change": "replaced boolean return with true for Solution::validDate",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 42,
+          "source": "return false;",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"04-01-2000\"]",
+          "reference_output": "true",
+          "mutant_output": "false"
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"04-30-2000\"]",
+          "reference_output": "true",
+          "mutant_output": "false"
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 11 with 12",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"11-31-2000\"]",
+          "reference_output": "false",
+          "mutant_output": "true"
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 2 with 3",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"09-31-2000\"]",
+          "reference_output": "false",
+          "mutant_output": "true"
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 3 with 4",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 30 with 31",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 4 with 5",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 4 with 5",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 6 with 7",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"06-31-2000\"]",
+          "reference_output": "false",
+          "mutant_output": "true"
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 9 with 10",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"09-31-2000\"]",
+          "reference_output": "false",
+          "mutant_output": "true"
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"01-31-2000\"]",
+          "reference_output": "true",
+          "mutant_output": "false"
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 45,
+          "source": "return false;",
+          "operator": "BooleanTrueReturnVals",
+          "change": "replaced boolean return with true for Solution::validDate",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 45,
+          "source": "return false;",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 47,
+          "source": "if (month == 2 && (day < 1 || day > 29)) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "NO_COVERAGE",
+          "verdict": "real bug missed",
+          "witness_input": "[\"02-01-2000\"]",
+          "reference_output": "true",
+          "mutant_output": "false"
+        },
+        {
+          "line": 47,
+          "source": "if (month == 2 && (day < 1 || day > 29)) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "NO_COVERAGE",
+          "verdict": "real bug missed",
+          "witness_input": "[\"02-29-2000\"]",
+          "reference_output": "true",
+          "mutant_output": "false"
+        },
+        {
+          "line": 47,
+          "source": "if (month == 2 && (day < 1 || day > 29)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "NO_COVERAGE",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 47,
+          "source": "if (month == 2 && (day < 1 || day > 29)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 2 with 3",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"02-30-2000\"]",
+          "reference_output": "false",
+          "mutant_output": "true"
+        },
+        {
+          "line": 47,
+          "source": "if (month == 2 && (day < 1 || day > 29)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 29 with 30",
+          "status": "NO_COVERAGE",
+          "verdict": "real bug missed",
+          "witness_input": "[\"02-30-2000\"]",
+          "reference_output": "false",
+          "mutant_output": "true"
+        },
+        {
+          "line": 47,
+          "source": "if (month == 2 && (day < 1 || day > 29)) {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"02-30-2000\"]",
+          "reference_output": "false",
+          "mutant_output": "true"
+        },
+        {
+          "line": 47,
+          "source": "if (month == 2 && (day < 1 || day > 29)) {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "SURVIVED",
+          "verdict": "real bug missed",
+          "witness_input": "[\"01-30-2000\"]",
+          "reference_output": "true",
+          "mutant_output": "false"
+        },
+        {
+          "line": 47,
+          "source": "if (month == 2 && (day < 1 || day > 29)) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "NO_COVERAGE",
+          "verdict": "real bug missed",
+          "witness_input": "[\"02-01-2000\"]",
+          "reference_output": "true",
+          "mutant_output": "false"
+        },
+        {
+          "line": 47,
+          "source": "if (month == 2 && (day < 1 || day > 29)) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "NO_COVERAGE",
+          "verdict": "real bug missed",
+          "witness_input": "[\"02-30-2000\"]",
+          "reference_output": "false",
+          "mutant_output": "true"
+        },
+        {
+          "line": 47,
+          "source": "if (month == 2 && (day < 1 || day > 29)) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "NO_COVERAGE",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 47,
+          "source": "if (month == 2 && (day < 1 || day > 29)) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "NO_COVERAGE",
+          "verdict": "real bug missed",
+          "witness_input": "[\"02-01-2000\"]",
+          "reference_output": "true",
+          "mutant_output": "false"
+        },
+        {
+          "line": 48,
+          "source": "return false;",
+          "operator": "BooleanTrueReturnVals",
+          "change": "replaced boolean return with true for Solution::validDate",
+          "status": "NO_COVERAGE",
+          "verdict": "real bug missed",
+          "witness_input": "[\"02-30-2000\"]",
+          "reference_output": "false",
+          "mutant_output": "true"
+        },
+        {
+          "line": 48,
+          "source": "return false;",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "NO_COVERAGE",
+          "verdict": "real bug missed",
+          "witness_input": "[\"02-30-2000\"]",
+          "reference_output": "false",
+          "mutant_output": "true"
+        },
+        {
+          "line": 50,
+          "source": "return true;",
+          "operator": "BooleanFalseReturnVals",
+          "change": "replaced boolean return with false for Solution::validDate",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 50,
+          "source": "return true;",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 52,
+          "source": "return false;",
+          "operator": "BooleanTrueReturnVals",
+          "change": "replaced boolean return with true for Solution::validDate",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 52,
+          "source": "return false;",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        }
+      ],
+      "real_bugs_missed": 36,
+      "probably_equivalent": 20,
+      "adjusted_score": 54.4
+    },
+    "improved": {
+      "branch_covered": 29,
+      "branch_total": 34,
+      "line_covered": 24,
+      "line_total": 24,
+      "line_pct": 100.0,
+      "branch_pct": 85.3,
+      "mutants_total": 99,
+      "mutants_killed": 79,
+      "mutation_score": 79.8,
+      "mutants": [
+        {
+          "line": 25,
+          "source": "String m = dates[0];",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 26,
+          "source": "while (!m.isEmpty() && m.charAt(0) == '0') {",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 26,
+          "source": "while (!m.isEmpty() && m.charAt(0) == '0') {",
+          "operator": "InlineConstant",
+          "change": "Substituted 48 with 49",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 26,
+          "source": "while (!m.isEmpty() && m.charAt(0) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 26,
+          "source": "while (!m.isEmpty() && m.charAt(0) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 26,
+          "source": "while (!m.isEmpty() && m.charAt(0) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 26,
+          "source": "while (!m.isEmpty() && m.charAt(0) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 27,
+          "source": "m = m.substring(1);",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "TIMED_OUT",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 29,
+          "source": "String d = dates[1];",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 30,
+          "source": "while (!d.isEmpty() && d.charAt(0) == '0') {",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 30,
+          "source": "while (!d.isEmpty() && d.charAt(0) == '0') {",
+          "operator": "InlineConstant",
+          "change": "Substituted 48 with 49",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 30,
+          "source": "while (!d.isEmpty() && d.charAt(0) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 30,
+          "source": "while (!d.isEmpty() && d.charAt(0) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 30,
+          "source": "while (!d.isEmpty() && d.charAt(0) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 30,
+          "source": "while (!d.isEmpty() && d.charAt(0) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 31,
+          "source": "d = d.substring(1);",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "TIMED_OUT",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 33,
+          "source": "String y = dates[2];",
+          "operator": "InlineConstant",
+          "change": "Substituted 2 with 3",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 34,
+          "source": "while (!y.isEmpty() && y.charAt(0) == '0') {",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 34,
+          "source": "while (!y.isEmpty() && y.charAt(0) == '0') {",
+          "operator": "InlineConstant",
+          "change": "Substituted 48 with 49",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 34,
+          "source": "while (!y.isEmpty() && y.charAt(0) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 34,
+          "source": "while (!y.isEmpty() && y.charAt(0) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 34,
+          "source": "while (!y.isEmpty() && y.charAt(0) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 34,
+          "source": "while (!y.isEmpty() && y.charAt(0) == '0') {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 35,
+          "source": "y = y.substring(1);",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "TIMED_OUT",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 38,
+          "source": "if (month < 1 || month > 12) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 38,
+          "source": "if (month < 1 || month > 12) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 38,
+          "source": "if (month < 1 || month > 12) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 38,
+          "source": "if (month < 1 || month > 12) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 12 with 13",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 38,
+          "source": "if (month < 1 || month > 12) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 38,
+          "source": "if (month < 1 || month > 12) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 38,
+          "source": "if (month < 1 || month > 12) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 38,
+          "source": "if (month < 1 || month > 12) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 39,
+          "source": "return false;",
+          "operator": "BooleanTrueReturnVals",
+          "change": "replaced boolean return with true for Solution::validDate",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 39,
+          "source": "return false;",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 10 with 11",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 12 with 13",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 2 with 3",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 3 with 4",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 3 with 4",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 31 with 32",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 4 with 5",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 5 with 6",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 5 with 6",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 6 with 7",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 7 with 8",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 7 with 8",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 8 with 9",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 41,
+          "source": "if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 42,
+          "source": "return false;",
+          "operator": "BooleanTrueReturnVals",
+          "change": "replaced boolean return with true for Solution::validDate",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 42,
+          "source": "return false;",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 11 with 12",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 2 with 3",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 3 with 4",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 30 with 31",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 4 with 5",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 4 with 5",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 6 with 7",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 9 with 10",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 44,
+          "source": "if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 45,
+          "source": "return false;",
+          "operator": "BooleanTrueReturnVals",
+          "change": "replaced boolean return with true for Solution::validDate",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 45,
+          "source": "return false;",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 47,
+          "source": "if (month == 2 && (day < 1 || day > 29)) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 47,
+          "source": "if (month == 2 && (day < 1 || day > 29)) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 47,
+          "source": "if (month == 2 && (day < 1 || day > 29)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 47,
+          "source": "if (month == 2 && (day < 1 || day > 29)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 2 with 3",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 47,
+          "source": "if (month == 2 && (day < 1 || day > 29)) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 29 with 30",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 47,
+          "source": "if (month == 2 && (day < 1 || day > 29)) {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 47,
+          "source": "if (month == 2 && (day < 1 || day > 29)) {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 47,
+          "source": "if (month == 2 && (day < 1 || day > 29)) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 47,
+          "source": "if (month == 2 && (day < 1 || day > 29)) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 47,
+          "source": "if (month == 2 && (day < 1 || day > 29)) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 47,
+          "source": "if (month == 2 && (day < 1 || day > 29)) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 48,
+          "source": "return false;",
+          "operator": "BooleanTrueReturnVals",
+          "change": "replaced boolean return with true for Solution::validDate",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 48,
+          "source": "return false;",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 50,
+          "source": "return true;",
+          "operator": "BooleanFalseReturnVals",
+          "change": "replaced boolean return with false for Solution::validDate",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 50,
+          "source": "return true;",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 52,
+          "source": "return false;",
+          "operator": "BooleanTrueReturnVals",
+          "change": "replaced boolean return with true for Solution::validDate",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 52,
+          "source": "return false;",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        }
+      ],
+      "real_bugs_missed": 0,
+      "probably_equivalent": 20,
+      "adjusted_score": 100.0
+    }
+  },
+  {
+    "task_id": "Java/132",
+    "function": "isNested",
+    "probe_inputs": 2047,
+    "inputs": {
+      "categories": [
+        {
+          "kind": "empty",
+          "category": "empty string",
+          "tests": 1,
+          "example": "\"\""
+        },
+        {
+          "kind": "boundary",
+          "category": "one bracket",
+          "tests": 0,
+          "example": ""
+        },
+        {
+          "kind": "normal",
+          "category": "balanced and nested",
+          "tests": 4,
+          "example": "\"[[]]\""
+        },
+        {
+          "kind": "normal",
+          "category": "flat pairs such as [][]",
+          "tests": 2,
+          "example": "\"[][]\""
+        },
+        {
+          "kind": "normal",
+          "category": "nested, but not balanced",
+          "tests": 1,
+          "example": "\"[[]][[\""
+        },
+        {
+          "kind": "boundary",
+          "category": "one bracket short of nested",
+          "tests": 2,
+          "example": "\"[[]\""
+        },
+        {
+          "kind": "invalid",
+          "category": "only opening brackets",
+          "tests": 1,
+          "example": "\"[[[[[[[[\""
+        },
+        {
+          "kind": "invalid",
+          "category": "only closing brackets",
+          "tests": 1,
+          "example": "\"]]]]]]]]\""
+        },
+        {
+          "kind": "boundary",
+          "category": "nested without \"[[\" or \"]]\"",
+          "tests": 0,
+          "example": ""
+        },
+        {
+          "kind": "large",
+          "category": "length above 20",
+          "tests": 0,
+          "example": ""
+        }
+      ],
+      "categories_covered": 7,
+      "categories_total": 10,
+      "test_calls": 14,
+      "different_outputs": 2,
+      "throw_statements": 1
+    },
+    "faulty_programs": [
+      {
+        "program": "NeedsAdjacentBrackets",
+        "passes_original_tests": true,
+        "passes_improved_tests": false,
+        "wrong_probe_inputs": 603,
+        "probe_inputs": 2047,
+        "example_input": "[\"[[][]\"]",
+        "correct_output": "true",
+        "program_output": "false"
+      }
+    ],
+    "reference_vs_oracle": {
+      "differences": 0,
+      "input": "",
+      "expected": "",
+      "actual": ""
+    },
+    "original": {
+      "branch_covered": 12,
+      "branch_total": 12,
+      "line_covered": 13,
+      "line_total": 13,
+      "line_pct": 100.0,
+      "branch_pct": 100.0,
+      "mutants_total": 23,
+      "mutants_killed": 22,
+      "mutation_score": 95.7,
+      "mutants": [
+        {
+          "line": 19,
+          "source": "for (int i = 0; i < string.length(); i++) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 19,
+          "source": "for (int i = 0; i < string.length(); i++) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 19,
+          "source": "for (int i = 0; i < string.length(); i++) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 19,
+          "source": "for (int i = 0; i < string.length(); i++) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 20,
+          "source": "if (string.charAt(i) == '[') {",
+          "operator": "InlineConstant",
+          "change": "Substituted 91 with 92",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 20,
+          "source": "if (string.charAt(i) == '[') {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 20,
+          "source": "if (string.charAt(i) == '[') {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 26,
+          "source": "Collections.reverse(closing_bracket_index);",
+          "operator": "VoidMethodCall",
+          "change": "removed call to java/util/Collections::reverse",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 27,
+          "source": "int i = 0, l = closing_bracket_index.size();",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 29,
+          "source": "if (i < l && idx < closing_bracket_index.get(i)) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 29,
+          "source": "if (i < l && idx < closing_bracket_index.get(i)) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 29,
+          "source": "if (i < l && idx < closing_bracket_index.get(i)) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 29,
+          "source": "if (i < l && idx < closing_bracket_index.get(i)) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 29,
+          "source": "if (i < l && idx < closing_bracket_index.get(i)) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 29,
+          "source": "if (i < l && idx < closing_bracket_index.get(i)) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 30,
+          "source": "i += 1;",
+          "operator": "Increments",
+          "change": "Changed increment from 1 to -1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 33,
+          "source": "return i >= 2;",
+          "operator": "BooleanTrueReturnVals",
+          "change": "replaced boolean return with true for Solution::isNested",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 33,
+          "source": "return i >= 2;",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 33,
+          "source": "return i >= 2;",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 33,
+          "source": "return i >= 2;",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 33,
+          "source": "return i >= 2;",
+          "operator": "InlineConstant",
+          "change": "Substituted 2 with 3",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 33,
+          "source": "return i >= 2;",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 33,
+          "source": "return i >= 2;",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        }
+      ],
+      "real_bugs_missed": 0,
+      "probably_equivalent": 1,
+      "adjusted_score": 100.0
+    },
+    "improved": {
+      "branch_covered": 12,
+      "branch_total": 12,
+      "line_covered": 13,
+      "line_total": 13,
+      "line_pct": 100.0,
+      "branch_pct": 100.0,
+      "mutants_total": 23,
+      "mutants_killed": 22,
+      "mutation_score": 95.7,
+      "mutants": [
+        {
+          "line": 19,
+          "source": "for (int i = 0; i < string.length(); i++) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 19,
+          "source": "for (int i = 0; i < string.length(); i++) {",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 19,
+          "source": "for (int i = 0; i < string.length(); i++) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 19,
+          "source": "for (int i = 0; i < string.length(); i++) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 20,
+          "source": "if (string.charAt(i) == '[') {",
+          "operator": "InlineConstant",
+          "change": "Substituted 91 with 92",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 20,
+          "source": "if (string.charAt(i) == '[') {",
+          "operator": "RemoveConditionalMutator_EQUAL_ELSE",
+          "change": "removed conditional - replaced equality check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 20,
+          "source": "if (string.charAt(i) == '[') {",
+          "operator": "RemoveConditionalMutator_EQUAL_IF",
+          "change": "removed conditional - replaced equality check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 26,
+          "source": "Collections.reverse(closing_bracket_index);",
+          "operator": "VoidMethodCall",
+          "change": "removed call to java/util/Collections::reverse",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 27,
+          "source": "int i = 0, l = closing_bracket_index.size();",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 29,
+          "source": "if (i < l && idx < closing_bracket_index.get(i)) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 29,
+          "source": "if (i < l && idx < closing_bracket_index.get(i)) {",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "SURVIVED",
+          "verdict": "probably equivalent",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 29,
+          "source": "if (i < l && idx < closing_bracket_index.get(i)) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 29,
+          "source": "if (i < l && idx < closing_bracket_index.get(i)) {",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 29,
+          "source": "if (i < l && idx < closing_bracket_index.get(i)) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 29,
+          "source": "if (i < l && idx < closing_bracket_index.get(i)) {",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 30,
+          "source": "i += 1;",
+          "operator": "Increments",
+          "change": "Changed increment from 1 to -1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 33,
+          "source": "return i >= 2;",
+          "operator": "BooleanTrueReturnVals",
+          "change": "replaced boolean return with true for Solution::isNested",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 33,
+          "source": "return i >= 2;",
+          "operator": "ConditionalsBoundary",
+          "change": "changed conditional boundary",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 33,
+          "source": "return i >= 2;",
+          "operator": "InlineConstant",
+          "change": "Substituted 0 with 1",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 33,
+          "source": "return i >= 2;",
+          "operator": "InlineConstant",
+          "change": "Substituted 1 with 0",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 33,
+          "source": "return i >= 2;",
+          "operator": "InlineConstant",
+          "change": "Substituted 2 with 3",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 33,
+          "source": "return i >= 2;",
+          "operator": "RemoveConditionalMutator_ORDER_ELSE",
+          "change": "removed conditional - replaced comparison check with false",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        },
+        {
+          "line": 33,
+          "source": "return i >= 2;",
+          "operator": "RemoveConditionalMutator_ORDER_IF",
+          "change": "removed conditional - replaced comparison check with true",
+          "status": "KILLED",
+          "verdict": "killed",
+          "witness_input": "",
+          "reference_output": "",
+          "mutant_output": ""
+        }
+      ],
+      "real_bugs_missed": 0,
+      "probably_equivalent": 1,
+      "adjusted_score": 100.0
+    }
+  }
+]

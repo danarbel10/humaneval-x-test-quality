@@ -1,0 +1,9 @@
+task_id,program,passes_original_tests,passes_improved_tests,wrong_probe_inputs,probe_inputs,example_input,correct_output,program_output
+Java/163,IgnoresUpperBound,True,False,324,900,"[1,1]",[],"[2,4,6,8]"
+Java/126,MissesTripleAtEnd,True,False,30,1729,"[[0,0,0]]",false,true
+Java/127,OddMeansPrime,True,False,26,2145,"[[0,9],[0,100]]","""NO""","""YES"""
+Java/127,OnlyTwoIsPrime,True,False,228,2145,"[[0,3],[0,3]]","""YES""","""NO"""
+Java/99,CutsTheFraction,True,False,880,2046,"[""0.6""]",1,0
+Java/124,AcceptsSlashes,True,False,2,506,"[""06/04/2020""]",false,true
+Java/124,ForgetsFebruary,True,False,2,506,"[""02-30-2000""]",false,true
+Java/132,NeedsAdjacentBrackets,True,False,603,2047,"[""[[][]""]",true,false

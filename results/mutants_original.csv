@@ -1,0 +1,202 @@
+task_id,line,source,operator,change,status,verdict,witness_input,reference_output,mutant_output
+Java/163,15,"int lower = Math.max(2, Math.min(a, b));",InlineConstant,Substituted 2 with 3,KILLED,killed,,,
+Java/163,16,"int upper = Math.min(8, Math.max(a, b));",InlineConstant,Substituted 8 with 9,SURVIVED,real bug missed,"[3,9]","[3,5,7]","[3,5,7,9]"
+Java/163,19,for (int i = lower; i <= upper; i += 2) {,ConditionalsBoundary,changed conditional boundary,KILLED,killed,,,
+Java/163,19,for (int i = lower; i <= upper; i += 2) {,RemoveConditionalMutator_ORDER_ELSE,removed conditional - replaced comparison check with false,KILLED,killed,,,
+Java/163,19,for (int i = lower; i <= upper; i += 2) {,RemoveConditionalMutator_ORDER_IF,removed conditional - replaced comparison check with true,TIMED_OUT,killed,,,
+Java/163,22,return result;,EmptyObjectReturnVals,replaced return value with Collections.emptyList for Solution::generateIntegers,KILLED,killed,,,
+Java/126,22,Collections.sort(sorted_lst);,VoidMethodCall,removed call to java/util/Collections::sort,KILLED,killed,,,
+Java/126,23,if (!lst.equals(sorted_lst)) {,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,KILLED,killed,,,
+Java/126,23,if (!lst.equals(sorted_lst)) {,RemoveConditionalMutator_EQUAL_IF,removed conditional - replaced equality check with true,KILLED,killed,,,
+Java/126,24,return false;,BooleanTrueReturnVals,replaced boolean return with true for Solution::isSorted,KILLED,killed,,,
+Java/126,24,return false;,InlineConstant,Substituted 0 with 1,KILLED,killed,,,
+Java/126,26,for (int i = 0; i < lst.size() - 2; i++) {,ConditionalsBoundary,changed conditional boundary,SURVIVED,real bug missed,"[[0,0]]",true,throws IndexOutOfBoundsException
+Java/126,26,for (int i = 0; i < lst.size() - 2; i++) {,InlineConstant,Substituted 0 with 1,SURVIVED,real bug missed,"[[0,0,0]]",false,true
+Java/126,26,for (int i = 0; i < lst.size() - 2; i++) {,InlineConstant,Substituted 2 with 3,SURVIVED,real bug missed,"[[0,0,0]]",false,true
+Java/126,26,for (int i = 0; i < lst.size() - 2; i++) {,Math,Replaced integer subtraction with addition,KILLED,killed,,,
+Java/126,26,for (int i = 0; i < lst.size() - 2; i++) {,RemoveConditionalMutator_ORDER_ELSE,removed conditional - replaced comparison check with false,KILLED,killed,,,
+Java/126,26,for (int i = 0; i < lst.size() - 2; i++) {,RemoveConditionalMutator_ORDER_IF,removed conditional - replaced comparison check with true,KILLED,killed,,,
+Java/126,27,if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {,InlineConstant,Substituted 1 with 0,SURVIVED,probably equivalent,,,
+Java/126,27,if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {,InlineConstant,Substituted 2 with 3,KILLED,killed,,,
+Java/126,27,if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {,Math,Replaced integer addition with subtraction,KILLED,killed,,,
+Java/126,27,if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {,Math,Replaced integer addition with subtraction,KILLED,killed,,,
+Java/126,27,if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,KILLED,killed,,,
+Java/126,27,if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,KILLED,killed,,,
+Java/126,27,if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {,RemoveConditionalMutator_EQUAL_IF,removed conditional - replaced equality check with true,SURVIVED,probably equivalent,,,
+Java/126,27,if (lst.get(i) == lst.get(i + 1) && lst.get(i) == lst.get(i + 2)) {,RemoveConditionalMutator_EQUAL_IF,removed conditional - replaced equality check with true,KILLED,killed,,,
+Java/126,28,return false;,BooleanTrueReturnVals,replaced boolean return with true for Solution::isSorted,KILLED,killed,,,
+Java/126,28,return false;,InlineConstant,Substituted 0 with 1,KILLED,killed,,,
+Java/126,31,return true;,BooleanFalseReturnVals,replaced boolean return with false for Solution::isSorted,KILLED,killed,,,
+Java/126,31,return true;,InlineConstant,Substituted 1 with 0,KILLED,killed,,,
+Java/127,26,"int l = Math.max(interval1.get(0), interval2.get(0));",InlineConstant,Substituted 0 with 1,KILLED,killed,,,
+Java/127,26,"int l = Math.max(interval1.get(0), interval2.get(0));",InlineConstant,Substituted 0 with 1,KILLED,killed,,,
+Java/127,27,"int r = Math.min(interval1.get(1), interval2.get(1));",InlineConstant,Substituted 1 with 0,KILLED,killed,,,
+Java/127,27,"int r = Math.min(interval1.get(1), interval2.get(1));",InlineConstant,Substituted 1 with 0,KILLED,killed,,,
+Java/127,28,int length = r - l;,Math,Replaced integer subtraction with addition,KILLED,killed,,,
+Java/127,29,if (length <= 0) {,ConditionalsBoundary,changed conditional boundary,KILLED,killed,,,
+Java/127,29,if (length <= 0) {,RemoveConditionalMutator_ORDER_ELSE,removed conditional - replaced comparison check with false,KILLED,killed,,,
+Java/127,29,if (length <= 0) {,RemoveConditionalMutator_ORDER_IF,removed conditional - replaced comparison check with true,KILLED,killed,,,
+Java/127,30,"return ""NO"";",EmptyObjectReturnVals,"replaced return value with """" for Solution::intersection",KILLED,killed,,,
+Java/127,32,if (length == 1) {,InlineConstant,Substituted 1 with 0,KILLED,killed,,,
+Java/127,32,if (length == 1) {,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,KILLED,killed,,,
+Java/127,32,if (length == 1) {,RemoveConditionalMutator_EQUAL_IF,removed conditional - replaced equality check with true,KILLED,killed,,,
+Java/127,33,"return ""NO"";",EmptyObjectReturnVals,"replaced return value with """" for Solution::intersection",KILLED,killed,,,
+Java/127,35,if (length == 2) {,InlineConstant,Substituted 2 with 3,SURVIVED,probably equivalent,,,
+Java/127,35,if (length == 2) {,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,SURVIVED,probably equivalent,,,
+Java/127,35,if (length == 2) {,RemoveConditionalMutator_EQUAL_IF,removed conditional - replaced equality check with true,SURVIVED,real bug missed,"[[0,4],[0,4]]","""NO""","""YES"""
+Java/127,36,"return ""YES"";",EmptyObjectReturnVals,"replaced return value with """" for Solution::intersection",KILLED,killed,,,
+Java/127,38,for (int i = 2; i < length; i++) {,ConditionalsBoundary,changed conditional boundary,NO_COVERAGE,real bug missed,"[[0,3],[0,3]]","""YES""","""NO"""
+Java/127,38,for (int i = 2; i < length; i++) {,InlineConstant,Substituted 2 with 3,NO_COVERAGE,real bug missed,"[[0,4],[0,4]]","""NO""","""YES"""
+Java/127,38,for (int i = 2; i < length; i++) {,RemoveConditionalMutator_ORDER_ELSE,removed conditional - replaced comparison check with false,NO_COVERAGE,real bug missed,"[[0,4],[0,4]]","""NO""","""YES"""
+Java/127,38,for (int i = 2; i < length; i++) {,RemoveConditionalMutator_ORDER_IF,removed conditional - replaced comparison check with true,NO_COVERAGE,real bug missed,"[[0,3],[0,3]]","""YES""","""NO"""
+Java/127,39,if (length % i == 0) {,Math,Replaced integer modulus with multiplication,NO_COVERAGE,real bug missed,"[[0,4],[0,4]]","""NO""","""YES"""
+Java/127,39,if (length % i == 0) {,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,NO_COVERAGE,real bug missed,"[[0,4],[0,4]]","""NO""","""YES"""
+Java/127,39,if (length % i == 0) {,RemoveConditionalMutator_EQUAL_IF,removed conditional - replaced equality check with true,NO_COVERAGE,real bug missed,"[[0,3],[0,3]]","""YES""","""NO"""
+Java/127,40,"return ""NO"";",EmptyObjectReturnVals,"replaced return value with """" for Solution::intersection",NO_COVERAGE,real bug missed,"[[0,4],[0,4]]","""NO""",""""""
+Java/127,43,"return ""YES"";",EmptyObjectReturnVals,"replaced return value with """" for Solution::intersection",NO_COVERAGE,real bug missed,"[[0,3],[0,3]]","""YES""",""""""
+Java/99,23,"if (value.contains(""."")) {",RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,SURVIVED,real bug missed,"[""-9.50""]",-10,-9
+Java/99,23,"if (value.contains(""."")) {",RemoveConditionalMutator_EQUAL_IF,removed conditional - replaced equality check with true,KILLED,killed,,,
+Java/99,24,while (value.charAt(value.length() - 1) == '0') {,InlineConstant,Substituted 1 with 0,KILLED,killed,,,
+Java/99,24,while (value.charAt(value.length() - 1) == '0') {,InlineConstant,Substituted 48 with 49,SURVIVED,real bug missed,"[""-9.50""]",-10,-9
+Java/99,24,while (value.charAt(value.length() - 1) == '0') {,Math,Replaced integer subtraction with addition,KILLED,killed,,,
+Java/99,24,while (value.charAt(value.length() - 1) == '0') {,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,SURVIVED,real bug missed,"[""-9.50""]",-10,-9
+Java/99,24,while (value.charAt(value.length() - 1) == '0') {,RemoveConditionalMutator_EQUAL_IF,removed conditional - replaced equality check with true,KILLED,killed,,,
+Java/99,25,"value = value.substring(0, value.length() - 1);",InlineConstant,Substituted 0 with 1,NO_COVERAGE,real bug missed,"[""0.0""]",0,throws NumberFormatException
+Java/99,25,"value = value.substring(0, value.length() - 1);",InlineConstant,Substituted 1 with 0,NO_COVERAGE,real bug missed,"[""-20.00""]",-20,never stops
+Java/99,25,"value = value.substring(0, value.length() - 1);",Math,Replaced integer subtraction with addition,NO_COVERAGE,real bug missed,"[""0.0""]",0,throws StringIndexOutOfBoundsException
+Java/99,29,int res = 0;,InlineConstant,Substituted 0 with 1,SURVIVED,probably equivalent,,,
+Java/99,30,"if (value.substring(Math.max(value.length() - 2, 0)).equals("".5"")) {",InlineConstant,Substituted 0 with 1,SURVIVED,probably equivalent,,,
+Java/99,30,"if (value.substring(Math.max(value.length() - 2, 0)).equals("".5"")) {",InlineConstant,Substituted 2 with 3,KILLED,killed,,,
+Java/99,30,"if (value.substring(Math.max(value.length() - 2, 0)).equals("".5"")) {",Math,Replaced integer subtraction with addition,KILLED,killed,,,
+Java/99,30,"if (value.substring(Math.max(value.length() - 2, 0)).equals("".5"")) {",RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,KILLED,killed,,,
+Java/99,30,"if (value.substring(Math.max(value.length() - 2, 0)).equals("".5"")) {",RemoveConditionalMutator_EQUAL_IF,removed conditional - replaced equality check with true,KILLED,killed,,,
+Java/99,31,if (num > 0) {,ConditionalsBoundary,changed conditional boundary,SURVIVED,probably equivalent,,,
+Java/99,31,if (num > 0) {,InlineConstant,Substituted 0.0 with 1.0,SURVIVED,real bug missed,"[""0.5""]",1,0
+Java/99,31,if (num > 0) {,RemoveConditionalMutator_ORDER_ELSE,removed conditional - replaced comparison check with false,KILLED,killed,,,
+Java/99,31,if (num > 0) {,RemoveConditionalMutator_ORDER_IF,removed conditional - replaced comparison check with true,KILLED,killed,,,
+Java/99,36,} else if(value.length() > 0) {,ConditionalsBoundary,changed conditional boundary,SURVIVED,probably equivalent,,,
+Java/99,36,} else if(value.length() > 0) {,RemoveConditionalMutator_ORDER_ELSE,removed conditional - replaced comparison check with false,KILLED,killed,,,
+Java/99,36,} else if(value.length() > 0) {,RemoveConditionalMutator_ORDER_IF,removed conditional - replaced comparison check with true,SURVIVED,probably equivalent,,,
+Java/99,39,return res;,PrimitiveReturns,replaced int return with 0 for Solution::countUpper,KILLED,killed,,,
+Java/124,25,String m = dates[0];,InlineConstant,Substituted 0 with 1,KILLED,killed,,,
+Java/124,26,while (!m.isEmpty() && m.charAt(0) == '0') {,InlineConstant,Substituted 0 with 1,KILLED,killed,,,
+Java/124,26,while (!m.isEmpty() && m.charAt(0) == '0') {,InlineConstant,Substituted 48 with 49,KILLED,killed,,,
+Java/124,26,while (!m.isEmpty() && m.charAt(0) == '0') {,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,SURVIVED,probably equivalent,,,
+Java/124,26,while (!m.isEmpty() && m.charAt(0) == '0') {,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,SURVIVED,probably equivalent,,,
+Java/124,26,while (!m.isEmpty() && m.charAt(0) == '0') {,RemoveConditionalMutator_EQUAL_IF,removed conditional - replaced equality check with true,SURVIVED,probably equivalent,,,
+Java/124,26,while (!m.isEmpty() && m.charAt(0) == '0') {,RemoveConditionalMutator_EQUAL_IF,removed conditional - replaced equality check with true,KILLED,killed,,,
+Java/124,27,m = m.substring(1);,InlineConstant,Substituted 1 with 0,TIMED_OUT,killed,,,
+Java/124,29,String d = dates[1];,InlineConstant,Substituted 1 with 0,KILLED,killed,,,
+Java/124,30,while (!d.isEmpty() && d.charAt(0) == '0') {,InlineConstant,Substituted 0 with 1,SURVIVED,real bug missed,"[""3-1-2000""]",true,false
+Java/124,30,while (!d.isEmpty() && d.charAt(0) == '0') {,InlineConstant,Substituted 48 with 49,KILLED,killed,,,
+Java/124,30,while (!d.isEmpty() && d.charAt(0) == '0') {,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,SURVIVED,probably equivalent,,,
+Java/124,30,while (!d.isEmpty() && d.charAt(0) == '0') {,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,SURVIVED,probably equivalent,,,
+Java/124,30,while (!d.isEmpty() && d.charAt(0) == '0') {,RemoveConditionalMutator_EQUAL_IF,removed conditional - replaced equality check with true,SURVIVED,probably equivalent,,,
+Java/124,30,while (!d.isEmpty() && d.charAt(0) == '0') {,RemoveConditionalMutator_EQUAL_IF,removed conditional - replaced equality check with true,KILLED,killed,,,
+Java/124,31,d = d.substring(1);,InlineConstant,Substituted 1 with 0,TIMED_OUT,killed,,,
+Java/124,33,String y = dates[2];,InlineConstant,Substituted 2 with 3,KILLED,killed,,,
+Java/124,34,while (!y.isEmpty() && y.charAt(0) == '0') {,InlineConstant,Substituted 0 with 1,KILLED,killed,,,
+Java/124,34,while (!y.isEmpty() && y.charAt(0) == '0') {,InlineConstant,Substituted 48 with 49,SURVIVED,real bug missed,"[""03-11-1111""]",true,false
+Java/124,34,while (!y.isEmpty() && y.charAt(0) == '0') {,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,SURVIVED,probably equivalent,,,
+Java/124,34,while (!y.isEmpty() && y.charAt(0) == '0') {,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,SURVIVED,probably equivalent,,,
+Java/124,34,while (!y.isEmpty() && y.charAt(0) == '0') {,RemoveConditionalMutator_EQUAL_IF,removed conditional - replaced equality check with true,SURVIVED,probably equivalent,,,
+Java/124,34,while (!y.isEmpty() && y.charAt(0) == '0') {,RemoveConditionalMutator_EQUAL_IF,removed conditional - replaced equality check with true,KILLED,killed,,,
+Java/124,35,y = y.substring(1);,InlineConstant,Substituted 1 with 0,NO_COVERAGE,real bug missed,"[""03-11-02000""]",true,never stops
+Java/124,38,if (month < 1 || month > 12) {,ConditionalsBoundary,changed conditional boundary,KILLED,killed,,,
+Java/124,38,if (month < 1 || month > 12) {,ConditionalsBoundary,changed conditional boundary,SURVIVED,real bug missed,"[""12-01-2000""]",true,false
+Java/124,38,if (month < 1 || month > 12) {,InlineConstant,Substituted 1 with 0,SURVIVED,probably equivalent,,,
+Java/124,38,if (month < 1 || month > 12) {,InlineConstant,Substituted 12 with 13,SURVIVED,real bug missed,"[""13-01-2000""]",false,true
+Java/124,38,if (month < 1 || month > 12) {,RemoveConditionalMutator_ORDER_ELSE,removed conditional - replaced comparison check with false,KILLED,killed,,,
+Java/124,38,if (month < 1 || month > 12) {,RemoveConditionalMutator_ORDER_ELSE,removed conditional - replaced comparison check with false,KILLED,killed,,,
+Java/124,38,if (month < 1 || month > 12) {,RemoveConditionalMutator_ORDER_IF,removed conditional - replaced comparison check with true,SURVIVED,probably equivalent,,,
+Java/124,38,if (month < 1 || month > 12) {,RemoveConditionalMutator_ORDER_IF,removed conditional - replaced comparison check with true,KILLED,killed,,,
+Java/124,39,return false;,BooleanTrueReturnVals,replaced boolean return with true for Solution::validDate,KILLED,killed,,,
+Java/124,39,return false;,InlineConstant,Substituted 0 with 1,KILLED,killed,,,
+Java/124,41,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",ConditionalsBoundary,changed conditional boundary,KILLED,killed,,,
+Java/124,41,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",ConditionalsBoundary,changed conditional boundary,SURVIVED,real bug missed,"[""01-31-2000""]",true,false
+Java/124,41,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",InlineConstant,Substituted 0 with 1,SURVIVED,real bug missed,"[""01-32-2000""]",false,true
+Java/124,41,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",InlineConstant,Substituted 1 with 0,SURVIVED,real bug missed,"[""01-32-2000""]",false,true
+Java/124,41,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",InlineConstant,Substituted 1 with 0,SURVIVED,real bug missed,"[""01-32-2000""]",false,true
+Java/124,41,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",InlineConstant,Substituted 1 with 0,SURVIVED,probably equivalent,,,
+Java/124,41,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",InlineConstant,Substituted 10 with 11,SURVIVED,real bug missed,"[""10-32-2000""]",false,true
+Java/124,41,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",InlineConstant,Substituted 12 with 13,SURVIVED,real bug missed,"[""12-32-2000""]",false,true
+Java/124,41,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",InlineConstant,Substituted 2 with 3,SURVIVED,real bug missed,"[""05-32-2000""]",false,true
+Java/124,41,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",InlineConstant,Substituted 3 with 4,KILLED,killed,,,
+Java/124,41,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",InlineConstant,Substituted 3 with 4,SURVIVED,real bug missed,"[""07-32-2000""]",false,true
+Java/124,41,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",InlineConstant,Substituted 31 with 32,KILLED,killed,,,
+Java/124,41,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",InlineConstant,Substituted 4 with 5,SURVIVED,real bug missed,"[""08-32-2000""]",false,true
+Java/124,41,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",InlineConstant,Substituted 5 with 6,SURVIVED,real bug missed,"[""05-32-2000""]",false,true
+Java/124,41,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",InlineConstant,Substituted 5 with 6,SURVIVED,real bug missed,"[""10-32-2000""]",false,true
+Java/124,41,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",InlineConstant,Substituted 6 with 7,KILLED,killed,,,
+Java/124,41,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",InlineConstant,Substituted 7 with 8,SURVIVED,probably equivalent,,,
+Java/124,41,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",InlineConstant,Substituted 7 with 8,SURVIVED,real bug missed,"[""07-32-2000""]",false,true
+Java/124,41,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",InlineConstant,Substituted 8 with 9,SURVIVED,real bug missed,"[""08-32-2000""]",false,true
+Java/124,41,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,KILLED,killed,,,
+Java/124,41,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",RemoveConditionalMutator_EQUAL_IF,removed conditional - replaced equality check with true,SURVIVED,probably equivalent,,,
+Java/124,41,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",RemoveConditionalMutator_ORDER_ELSE,removed conditional - replaced comparison check with false,KILLED,killed,,,
+Java/124,41,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",RemoveConditionalMutator_ORDER_ELSE,removed conditional - replaced comparison check with false,KILLED,killed,,,
+Java/124,41,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",RemoveConditionalMutator_ORDER_IF,removed conditional - replaced comparison check with true,SURVIVED,probably equivalent,,,
+Java/124,41,"if (Arrays.asList(1, 3, 5, 7, 8, 10, 12).contains(month) && (day < 1 || day > 31)) {",RemoveConditionalMutator_ORDER_IF,removed conditional - replaced comparison check with true,KILLED,killed,,,
+Java/124,42,return false;,BooleanTrueReturnVals,replaced boolean return with true for Solution::validDate,KILLED,killed,,,
+Java/124,42,return false;,InlineConstant,Substituted 0 with 1,KILLED,killed,,,
+Java/124,44,"if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",ConditionalsBoundary,changed conditional boundary,SURVIVED,real bug missed,"[""04-01-2000""]",true,false
+Java/124,44,"if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",ConditionalsBoundary,changed conditional boundary,SURVIVED,real bug missed,"[""04-30-2000""]",true,false
+Java/124,44,"if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",InlineConstant,Substituted 0 with 1,KILLED,killed,,,
+Java/124,44,"if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",InlineConstant,Substituted 1 with 0,KILLED,killed,,,
+Java/124,44,"if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",InlineConstant,Substituted 1 with 0,SURVIVED,probably equivalent,,,
+Java/124,44,"if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",InlineConstant,Substituted 11 with 12,SURVIVED,real bug missed,"[""11-31-2000""]",false,true
+Java/124,44,"if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",InlineConstant,Substituted 2 with 3,SURVIVED,real bug missed,"[""09-31-2000""]",false,true
+Java/124,44,"if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",InlineConstant,Substituted 3 with 4,KILLED,killed,,,
+Java/124,44,"if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",InlineConstant,Substituted 30 with 31,KILLED,killed,,,
+Java/124,44,"if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",InlineConstant,Substituted 4 with 5,SURVIVED,probably equivalent,,,
+Java/124,44,"if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",InlineConstant,Substituted 4 with 5,KILLED,killed,,,
+Java/124,44,"if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",InlineConstant,Substituted 6 with 7,SURVIVED,real bug missed,"[""06-31-2000""]",false,true
+Java/124,44,"if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",InlineConstant,Substituted 9 with 10,SURVIVED,real bug missed,"[""09-31-2000""]",false,true
+Java/124,44,"if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,KILLED,killed,,,
+Java/124,44,"if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",RemoveConditionalMutator_EQUAL_IF,removed conditional - replaced equality check with true,SURVIVED,real bug missed,"[""01-31-2000""]",true,false
+Java/124,44,"if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",RemoveConditionalMutator_ORDER_ELSE,removed conditional - replaced comparison check with false,KILLED,killed,,,
+Java/124,44,"if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",RemoveConditionalMutator_ORDER_ELSE,removed conditional - replaced comparison check with false,KILLED,killed,,,
+Java/124,44,"if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",RemoveConditionalMutator_ORDER_IF,removed conditional - replaced comparison check with true,SURVIVED,probably equivalent,,,
+Java/124,44,"if (Arrays.asList(4, 6, 9, 11).contains(month) && (day < 1 || day > 30)) {",RemoveConditionalMutator_ORDER_IF,removed conditional - replaced comparison check with true,KILLED,killed,,,
+Java/124,45,return false;,BooleanTrueReturnVals,replaced boolean return with true for Solution::validDate,KILLED,killed,,,
+Java/124,45,return false;,InlineConstant,Substituted 0 with 1,KILLED,killed,,,
+Java/124,47,if (month == 2 && (day < 1 || day > 29)) {,ConditionalsBoundary,changed conditional boundary,NO_COVERAGE,real bug missed,"[""02-01-2000""]",true,false
+Java/124,47,if (month == 2 && (day < 1 || day > 29)) {,ConditionalsBoundary,changed conditional boundary,NO_COVERAGE,real bug missed,"[""02-29-2000""]",true,false
+Java/124,47,if (month == 2 && (day < 1 || day > 29)) {,InlineConstant,Substituted 1 with 0,NO_COVERAGE,probably equivalent,,,
+Java/124,47,if (month == 2 && (day < 1 || day > 29)) {,InlineConstant,Substituted 2 with 3,SURVIVED,real bug missed,"[""02-30-2000""]",false,true
+Java/124,47,if (month == 2 && (day < 1 || day > 29)) {,InlineConstant,Substituted 29 with 30,NO_COVERAGE,real bug missed,"[""02-30-2000""]",false,true
+Java/124,47,if (month == 2 && (day < 1 || day > 29)) {,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,SURVIVED,real bug missed,"[""02-30-2000""]",false,true
+Java/124,47,if (month == 2 && (day < 1 || day > 29)) {,RemoveConditionalMutator_EQUAL_IF,removed conditional - replaced equality check with true,SURVIVED,real bug missed,"[""01-30-2000""]",true,false
+Java/124,47,if (month == 2 && (day < 1 || day > 29)) {,RemoveConditionalMutator_ORDER_ELSE,removed conditional - replaced comparison check with false,NO_COVERAGE,real bug missed,"[""02-01-2000""]",true,false
+Java/124,47,if (month == 2 && (day < 1 || day > 29)) {,RemoveConditionalMutator_ORDER_ELSE,removed conditional - replaced comparison check with false,NO_COVERAGE,real bug missed,"[""02-30-2000""]",false,true
+Java/124,47,if (month == 2 && (day < 1 || day > 29)) {,RemoveConditionalMutator_ORDER_IF,removed conditional - replaced comparison check with true,NO_COVERAGE,probably equivalent,,,
+Java/124,47,if (month == 2 && (day < 1 || day > 29)) {,RemoveConditionalMutator_ORDER_IF,removed conditional - replaced comparison check with true,NO_COVERAGE,real bug missed,"[""02-01-2000""]",true,false
+Java/124,48,return false;,BooleanTrueReturnVals,replaced boolean return with true for Solution::validDate,NO_COVERAGE,real bug missed,"[""02-30-2000""]",false,true
+Java/124,48,return false;,InlineConstant,Substituted 0 with 1,NO_COVERAGE,real bug missed,"[""02-30-2000""]",false,true
+Java/124,50,return true;,BooleanFalseReturnVals,replaced boolean return with false for Solution::validDate,KILLED,killed,,,
+Java/124,50,return true;,InlineConstant,Substituted 1 with 0,KILLED,killed,,,
+Java/124,52,return false;,BooleanTrueReturnVals,replaced boolean return with true for Solution::validDate,KILLED,killed,,,
+Java/124,52,return false;,InlineConstant,Substituted 0 with 1,KILLED,killed,,,
+Java/132,19,for (int i = 0; i < string.length(); i++) {,ConditionalsBoundary,changed conditional boundary,KILLED,killed,,,
+Java/132,19,for (int i = 0; i < string.length(); i++) {,InlineConstant,Substituted 0 with 1,KILLED,killed,,,
+Java/132,19,for (int i = 0; i < string.length(); i++) {,RemoveConditionalMutator_ORDER_ELSE,removed conditional - replaced comparison check with false,KILLED,killed,,,
+Java/132,19,for (int i = 0; i < string.length(); i++) {,RemoveConditionalMutator_ORDER_IF,removed conditional - replaced comparison check with true,KILLED,killed,,,
+Java/132,20,if (string.charAt(i) == '[') {,InlineConstant,Substituted 91 with 92,KILLED,killed,,,
+Java/132,20,if (string.charAt(i) == '[') {,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,KILLED,killed,,,
+Java/132,20,if (string.charAt(i) == '[') {,RemoveConditionalMutator_EQUAL_IF,removed conditional - replaced equality check with true,KILLED,killed,,,
+Java/132,26,Collections.reverse(closing_bracket_index);,VoidMethodCall,removed call to java/util/Collections::reverse,KILLED,killed,,,
+Java/132,27,"int i = 0, l = closing_bracket_index.size();",InlineConstant,Substituted 0 with 1,KILLED,killed,,,
+Java/132,29,if (i < l && idx < closing_bracket_index.get(i)) {,ConditionalsBoundary,changed conditional boundary,KILLED,killed,,,
+Java/132,29,if (i < l && idx < closing_bracket_index.get(i)) {,ConditionalsBoundary,changed conditional boundary,SURVIVED,probably equivalent,,,
+Java/132,29,if (i < l && idx < closing_bracket_index.get(i)) {,RemoveConditionalMutator_ORDER_ELSE,removed conditional - replaced comparison check with false,KILLED,killed,,,
+Java/132,29,if (i < l && idx < closing_bracket_index.get(i)) {,RemoveConditionalMutator_ORDER_ELSE,removed conditional - replaced comparison check with false,KILLED,killed,,,
+Java/132,29,if (i < l && idx < closing_bracket_index.get(i)) {,RemoveConditionalMutator_ORDER_IF,removed conditional - replaced comparison check with true,KILLED,killed,,,
+Java/132,29,if (i < l && idx < closing_bracket_index.get(i)) {,RemoveConditionalMutator_ORDER_IF,removed conditional - replaced comparison check with true,KILLED,killed,,,
+Java/132,30,i += 1;,Increments,Changed increment from 1 to -1,KILLED,killed,,,
+Java/132,33,return i >= 2;,BooleanTrueReturnVals,replaced boolean return with true for Solution::isNested,KILLED,killed,,,
+Java/132,33,return i >= 2;,ConditionalsBoundary,changed conditional boundary,KILLED,killed,,,
+Java/132,33,return i >= 2;,InlineConstant,Substituted 0 with 1,KILLED,killed,,,
+Java/132,33,return i >= 2;,InlineConstant,Substituted 1 with 0,KILLED,killed,,,
+Java/132,33,return i >= 2;,InlineConstant,Substituted 2 with 3,KILLED,killed,,,
+Java/132,33,return i >= 2;,RemoveConditionalMutator_ORDER_ELSE,removed conditional - replaced comparison check with false,KILLED,killed,,,
+Java/132,33,return i >= 2;,RemoveConditionalMutator_ORDER_IF,removed conditional - replaced comparison check with true,KILLED,killed,,,

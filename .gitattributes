@@ -1,0 +1,7 @@
+* text=auto
+# The dataset is checked with a SHA-256 checksum, so Git must not change it.
+data/*.jsonl -text
+*.pdf binary
+*.pptx binary
+*.png binary
+*.mp4 binary
